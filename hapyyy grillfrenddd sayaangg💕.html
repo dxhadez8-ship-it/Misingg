@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{
+background:linear-gradient(135deg,#ffd6e7,#fff);
+overflow:hidden;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.page.active{
+display:flex;
+animation:fade .8s;
+}
+
+.card{
+width:90%;
+max-width:430px;
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(255,105,180,.2);
+}
+
+h1{
+font-family:"Great Vibes",cursive;
+font-size:45px;
+color:#ff4f8b;
+margin-bottom:15px;
+}
+
+p{
+color:#555;
+font-size:16px;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 30px;
+border:none;
+background:#ff4f8b;
+color:white;
+border-radius:30px;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.9);}
+to{opacity:1;transform:scale(1);}
+}
+
+.heart{
+position:fixed;
+bottom:-30px;
+font-size:20px;
+animation:love 5s linear forwards;
+pointer-events:none;
+}
+
+@keyframes love{
+0%{transform:translateY(0) scale(0);}
+20%{transform:scale(1);}
+100%{transform:translateY(-110vh) scale(1.8);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Halaman 1 -->
+<div class="page active">
+<div class="card">
+<h1>Happy Girlfriend 💕</h1>
+<p> COBA KLIK DEH SAYANGGG ❤️</p>
+<button onclick="next()">Buka Surat 💌</button>
+</div>
+</div>
+
+<!-- Halaman 2 -->
+<div class="page">
+<div class="card">
+<h1>Happy Girlfriend 💕</h1>
+<p>
+Selamat Hari Girlfriend, SAYANGKU.<br><br>
+TERIMAKASI SUDAH MENJADI BAGIAN TERINDAH DI DIHUP AKU TERIMAKASI SUDAH MAU BARENG SAMA AKU ILOVEYOUSOMUCH💕
+</p>
+<button onclick="next()">Lanjut ➜</button>
+</div>
+</div>
+
+<!-- Halaman 3 -->
+<div class="page">
+<div class="card">
+<h1>Happy Girlfriend 💕</h1>
+<p>
+Mungkin aku masi belum bisa ngertiin kamu cuman aku akan berusaha,terimakasih selalu ada buat aku sayang,akuu sayang kamu lebih dari apapun.🤍
+</p>
+<button onclick="next()">Halaman Terakhir ❤️</button>
+</div>
+</div>
+
+<!-- Halaman 4 -->
+<div class="page">
+<div class="card">
+<h1>Happy Girlfriend Sayanggg 💖</h1>
+<p>
+I LOVE YOU FOREVER ❤️<br><br>
+Klik tombol di bawah yaa.
+</p>
+<button onclick="love()">Klik Aku 💕</button>
+</div>
+</div>
+
+<script>
+let page=0;
+const pages=document.querySelectorAll(".page");
+
+function next(){
+pages[page].classList.remove("active");
+page++;
+pages[page].classList.add("active");
+}
+
+function love(){
+for(let i=0;i<80;i++){
+setTimeout(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["❤️","💕","💖","💗"][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*30)+"px";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},i*60);
+}
+}
+</script>
+
+</body>
+</html>
